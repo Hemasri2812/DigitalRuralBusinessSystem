@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Digital Rural Business System</h2>
+
+<h3>Add Product</h3>
+<form action="/add" method="post">
+  <input type="text" name="name" placeholder="Product Name">
+  <input type="number" name="qty" placeholder="Quantity">
+  <input type="number" name="price" placeholder="Price">
+  <button type="submit">Add</button>
+</form>
+
+<h3>Sell Product</h3>
+<form action="/sell" method="post">
+  <input type="text" name="name" placeholder="Product Name">
+  <input type="number" name="qty" placeholder="Quantity">
+  <button type="submit">Sell</button>
+</form>
+
+<h3>Product List</h3>
+<ul>
+  {% for item in items %}
+    <li>{{ item.name }} - Qty: {{ item.qty }} - ₹{{ item.price }}</li>
+  {% endfor %}
+</ul>
+
+</body>
+</html>
